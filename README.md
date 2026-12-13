@@ -6,8 +6,8 @@ Aplicación móvil en **Flutter y Dart** dirigida a trabajadores de negocios de 
 
 | Integrante | Responsabilidad Principal | Evidencia (Archivos / Commits) |
 |---|---|---|
-| Integrante 1 (Compañero) | Pantalla 1: Medición de superficies con ARCore, proyección de viniles y captura de evidencia | `lib/features/ar_measurement/` |
-| Integrante 2 | Pantalla 2 (Cotizador técnico) y Pantalla 3 (Historial de proyectos + Supabase) | `lib/features/quoter/`, `lib/features/projects_history/` |
+| Integrante 1 Daniel Diaz | Pantalla 1: Medición de superficies con ARCore, proyección de viniles y captura de evidencia | `lib/features/ar_measurement/` |
+| Integrante 2 Mateo Barba | Pantalla 2 (Cotizador técnico) y Pantalla 3 (Historial de proyectos + Supabase) | `lib/features/quoter/`, `lib/features/projects_history/` |
 
 ## Problema y Propuesta de Valor
 
@@ -21,7 +21,7 @@ Actualmente, la medición de superficies para viniles se realiza de forma manual
 ## Funcionalidades Principales
 
 - **Medición y proyección AR:** Detección de superficies verticales, marcado y corrección manual de esquinas, etiquetas de dimensiones, cálculo de área, selección de viniles desde galería y captura de evidencia.
-- **Cotizador técnico:** Selección de materiales (vinilo mate, brillante, microperforado, papel tapiz), configuración de precio por m², ancho de rollo y porcentaje de desperdicio, desglose matemático y costo total estimado.
+- **Cotizador técnico:** Selección de materiales (vinilo mate, brillante, microperforado), configuración de precio por m², ancho de rollo y porcentaje de desperdicio, desglose matemático y costo total estimado.
 - **Historial de proyectos:** Almacenamiento en Supabase (base de datos + Storage), búsqueda, filtros por estado, vista de detalle y eliminación de proyectos.
 
 ## Arquitectura del Proyecto
@@ -92,5 +92,5 @@ Para variables sensibles (credenciales de Supabase), se utilizarán parámetros 
 
 ## Entregables Finales
 
-- **APK instalable:** *(Enlazar publicación en GitHub Releases)*
-- **Video demostrativo (3–5 min):** *(Enlazar video aquí)*
+- **APK instalable:**
+- **Video demostrativo (3–5 min):**
