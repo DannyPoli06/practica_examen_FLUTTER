@@ -2,23 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
-import '../features/ar_measurement/presentation/pages/ar_measurement_page.dart';
-import '../features/projects_history/presentation/pages/projects_history_page.dart';
-import '../features/quoter/presentation/pages/quoter_page.dart';
-import '../shared/state/vinylpro_scope.dart';
+import '../features/incidents_history/presentation/pages/incidents_history_page.dart';
+import '../features/pocket_guard/presentation/pages/pocket_guard_page.dart';
+import '../features/settings_calibration/presentation/pages/settings_calibration_page.dart';
+import '../shared/state/guardian_scope.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key});
 
   static const List<Widget> _pages = [
-    ArMeasurementPage(),
-    QuoterPage(),
-    ProjectsHistoryPage(),
+    PocketGuardPage(),
+    IncidentsHistoryPage(),
+    SettingsCalibrationPage(),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final state = VinylProScope.of(context);
+    final state = GuardianScope.of(context);
     final currentIndex = state.selectedTabIndex;
 
     return Scaffold(
@@ -43,22 +43,22 @@ class AppShell extends StatelessWidget {
             child: Row(
               children: [
                 _NavTabItem(
-                  icon: Icons.straighten_rounded,
-                  label: 'Medición',
+                  icon: Icons.shield_outlined,
+                  label: 'Guardia',
                   selected: currentIndex == 0,
                   onTap: () => state.selectTab(0),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 _NavTabItem(
-                  icon: Icons.calculate_outlined,
-                  label: 'Cotizador',
+                  icon: Icons.history_rounded,
+                  label: 'Historial',
                   selected: currentIndex == 1,
                   onTap: () => state.selectTab(1),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 _NavTabItem(
-                  icon: Icons.history_rounded,
-                  label: 'Historial',
+                  icon: Icons.tune_rounded,
+                  label: 'Ajustes',
                   selected: currentIndex == 2,
                   onTap: () => state.selectTab(2),
                 ),

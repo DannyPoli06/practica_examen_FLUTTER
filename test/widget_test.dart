@@ -5,20 +5,20 @@ void main() {
   testWidgets('navega correctamente entre las tres pestañas principales', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const VinylProApp());
+    await tester.pumpWidget(const GuardianPocketApp());
 
-    expect(find.text('Vista de Medición y Proyección AR'), findsOneWidget);
-
-    await tester.tap(find.text('Cotizador'));
-    await tester.pumpAndSettle();
-    expect(find.text('Cotizador Técnico de Viniles'), findsOneWidget);
+    expect(find.text('Monitor de Guardia Anti-Carterista'), findsOneWidget);
 
     await tester.tap(find.text('Historial'));
     await tester.pumpAndSettle();
-    expect(find.text('Historial de Proyectos'), findsOneWidget);
+    expect(find.text('Historial de Incidentes'), findsOneWidget);
 
-    await tester.tap(find.text('Medición'));
+    await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
-    expect(find.text('Vista de Medición y Proyección AR'), findsOneWidget);
+    expect(find.text('Configuración y Calibración'), findsOneWidget);
+
+    await tester.tap(find.text('Guardia'));
+    await tester.pumpAndSettle();
+    expect(find.text('Monitor de Guardia Anti-Carterista'), findsOneWidget);
   });
 }

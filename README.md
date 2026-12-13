@@ -1,32 +1,26 @@
-# VINYLPRO — Medición, Visualización y Cotización de Viniles con AR
+# GuardianPocket — Alerta Anti-Carterista con Fusión de Sensores
 
-Aplicación móvil en **Flutter y Dart** dirigida a trabajadores de negocios de impresión e instalación de viniles publicitarios y decorativos. Integra medición de superficies con realidad aumentada (ARCore), proyección previa de diseños sobre espacios reales, cotización técnica basada en aprovechamiento de rollos e historial de proyectos almacenado en Supabase.
+Aplicación móvil en **Flutter y Dart** enfocada en seguridad personal en transporte público y aglomeraciones. Combina la lectura del **sensor de proximidad** y el **acelerómetro** mediante una máquina de estados y fusión temporal bidireccional para detectar extracciones bruscas del bolsillo o mochila, disparando alerta sonora por canal de alarma, parpadeo del flash LED y registro de incidentes en **Supabase**.
 
 ## Integrantes y Aportes
 
 | Integrante | Responsabilidad Principal | Evidencia (Archivos / Commits) |
 |---|---|---|
-| Integrante 1 Daniel Diaz | Pantalla 1: Medición de superficies con ARCore, proyección de viniles y captura de evidencia | `lib/features/ar_measurement/` |
-| Integrante 2 Mateo Barba | Pantalla 2 (Cotizador técnico) y Pantalla 3 (Historial de proyectos + Supabase) | `lib/features/quoter/`, `lib/features/projects_history/` |
+| Integrante 1 Daniel Diaz | Pantalla 1: Guardia activa, fusión de sensores (acelerómetro + proximidad), sirena/flash LED y unificación final | `lib/features/pocket_guard/` |
+| Integrante 2 Mateo Barba | Pantalla 2 (Historial de incidentes + Supabase), Pantalla 3 (Configuración, calibración, PIN y diagnóstico) y arquitectura base | `lib/features/incidents_history/`, `lib/features/settings_calibration/`, `lib/shared/` |
 
 ## Problema y Propuesta de Valor
 
-Actualmente, la medición de superficies para viniles se realiza de forma manual con cinta métrica, los cálculos de aprovechamiento de rollos se hacen en hojas separadas y el cliente no puede visualizar cómo quedará instalado el diseño antes de imprimirlo.
+En transporte público lleno o aglomeraciones, alguien puede extraer un teléfono del bolsillo o mochila sin que el usuario lo advierta a tiempo.
 
-**VINYLPRO** unifica estos tres pasos en una sola aplicación Android:
-1. Mide superficies verticales mediante cámara y realidad aumentada asistida.
-2. Proyecta diseños de viniles desde la galería sobre la superficie real y captura evidencia.
-3. Calcula automáticamente el área, desperdicio, metros lineales según ancho de rollo y costo total, guardando el proyecto en la nube.
-
-## Funcionalidades Principales
-
-- **Medición y proyección AR:** Detección de superficies verticales, marcado y corrección manual de esquinas, etiquetas de dimensiones, cálculo de área, selección de viniles desde galería y captura de evidencia.
-- **Cotizador técnico:** Selección de materiales (vinilo mate, brillante, microperforado), configuración de precio por m², ancho de rollo y porcentaje de desperdicio, desglose matemático y costo total estimado.
-- **Historial de proyectos:** Almacenamiento en Supabase (base de datos + Storage), búsqueda, filtros por estado, vista de detalle y eliminación de proyectos.
+**GuardianPocket** resuelve este escenario en tres módulos integrados:
+1. **Guardia Activa (Modo Bolsillo):** Verifica que el teléfono esté cubierto dentro del bolsillo y monitorea en paralelo el acelerómetro (con filtro pasa-altos EMA para descontar gravedad) y la proximidad. Si detecta un tirón brusco combinado con la salida del bolsillo dentro de `1.5 s` y no se ingresa el PIN en `3 s`, activa la sirena y el flash LED.
+2. **Historial de Incidentes:** Almacena cada alerta disparada, falsa alarma cancelada o activación SOS en Supabase, con filtros, búsqueda, vista de detalle y reclasificación.
+3. **Configuración y Calibración:** Permite ajustar perfiles de sensibilidad (Transporte lleno, Caminata normal, Mochila, Personalizado), cambiar el PIN de 4 dígitos, activar/desactivar actuadores y diagnosticar sensores.
 
 ## Arquitectura del Proyecto
 
-Arquitectura **Feature-First** con separación de responsabilidades entre interfaz, lógica de negocio y servicios:
+Arquitectura **Feature-First** con separación entre interfaz, lógica de negocio y servicios:
 
 ```text
 lib/
@@ -37,22 +31,23 @@ lib/
 │   ├── theme/
 │   └── widgets/
 ├── shared/
+│   ├── data/
 │   ├── models/
 │   └── state/
 └── features/
-    ├── ar_measurement/
-    ├── quoter/
-    └── projects_history/
+    ├── pocket_guard/
+    ├── incidents_history/
+    └── settings_calibration/
 ```
 
-- **Gestión de estado compartida:** `VinylProState` (`ChangeNotifier`) expuesto mediante `VinylProScope` (`InheritedNotifier`) para transferir el modelo `MeasurementResult` desde la pantalla AR hacia el cotizador sin acoplamiento directo.
-- **Diseño UI/UX (Figma):** [VINYLPRO — Diseño UI/UX (Android)](https://www.figma.com/design/wcz76mxButbDttcbroa4Ha)
+- **Estado compartido:** `GuardianState` (`ChangeNotifier`) expuesto mediante `GuardianScope` (`InheritedNotifier`) para coordinar el estado de guardia, configuración calibrada, validación de PIN, registro de incidentes y callbacks de diagnóstico entre las tres pantallas.
 
 ## Tecnologías, APIs y Sensores
 
 - **Flutter / Dart** (Android)
-- **ARCore + Cámara + Galería** (medición y visualización AR)
-- **Supabase** (PostgreSQL + Storage para proyectos e imágenes de evidencia)
+- **Acelerómetro (`sensors_plus`) + Proximidad (`proximity_sensor`)** con fallback automático a modo solo acelerómetro
+- **Flash LED (`torch_light`), Sirena (`audioplayers`), Wakelock (`wakelock_plus`)**
+- **Supabase** (PostgreSQL REST mediante `http`)
 
 ## Instalación y Ejecución
 
@@ -61,34 +56,32 @@ flutter pub get
 flutter run
 ```
 
-Para variables sensibles (credenciales de Supabase), se utilizarán parámetros en tiempo de ejecución (`--dart-define`) sin almacenar llaves privadas en el repositorio.
-
 ## Decisiones Técnicas
 
-1. **Arquitectura Feature-First con contratos compartidos:** Permite trabajar en paralelo en ramas separadas (`feature/ar-measurement` y `feature/quoter-history`) minimizando conflictos de merge.
-2. **Estado compartido con `ChangeNotifier` + `InheritedNotifier`:** Solución nativa de Flutter sin dependencias externas adicionales, fácil de mantener y auditar.
-3. **Medición AR asistida (esquinas manuales):** Prioriza precisión práctica en campo y viabilidad en dispositivos Android con ARCore frente a segmentación automática compleja.
+1. **Pivote desde ARCore (VINYLPRO) hacia fusión de sensores (GuardianPocket):** Inicialmente se planteó medición de superficies con realidad aumentada (ARCore), pero se descartó tras comprobar inestabilidad de detección de planos verticales en paredes lisas/vidrios y alta fricción de compatibilidad de plugins AR en Flutter. La fusión de acelerómetro y proximidad ofrece mayor confiabilidad en dispositivos reales (Xiaomi 17T y Tecno Spark 30C) y una regla de negocio demostrable.
+2. **Acelerómetro con filtro pasa-altos EMA en lugar de acelerómetro lineal virtual:** Garantiza funcionamiento consistente incluso en dispositivos gama de entrada sin giroscopio físico.
+3. **Fallback automático de sensor de proximidad y arquitectura Feature-First:** Permite degradar a modo solo acelerómetro si el sensor de proximidad no responde y facilita el desarrollo paralelo en ramas separadas (`feature/guard-sensors` y `feature/history-settings`).
 
 ## Pruebas y Validación
 
 | # | Tipo | Escenario | Entrada | Resultado Esperado | Resultado Observado |
 |---|---|---|---|---|---|
-| 1 | Normal | Navegación entre pantallas base | Tocar tabs Medición, Cotizador e Historial | Renderiza cada pantalla manteniendo estado | Aprobado (`flutter test`) |
-| 2 | Normal | Pendiente (Medición AR) | | | |
-| 3 | Normal | Pendiente (Cotización y guardado) | | | |
-| 4 | Error | Pendiente (Permiso cámara / sin superficie AR) | | | |
-| 5 | Error | Pendiente (Error de red o datos inválidos) | | | |
+| 1 | Normal | Navegación entre pantallas base | Tocar tabs Guardia, Historial y Ajustes | Renderiza cada pantalla manteniendo estado | Aprobado (`flutter test`) |
+| 2 | Normal | Pendiente (Bolsillo real + alarma) | | | |
+| 3 | Normal | Pendiente (Desactivación con PIN y calibración) | | | |
+| 4 | Error | Pendiente (Armado fuera del bolsillo) | | | |
+| 5 | Error | Pendiente (Fallo de permiso flash / fallback proximidad) | | | |
 
 ## Uso Responsable de Inteligencia Artificial
 
 | Consulta o problema | Evaluación | Decisión | Validación |
 |---|---|---|---|
-| Diseño UI/UX en Figma y estructura base de carpetas en Flutter | Se revisó la coherencia entre el sistema visual y la división de trabajo en parejas | Se adoptó arquitectura Feature-First con estado nativo (`ChangeNotifier`) y contratos en `lib/shared/` | Validado con `flutter analyze` y `flutter test` |
+| Evaluación técnica del pivote ARCore hacia fusión de sensores y contratos compartidos | Se analizaron riesgos de hardware en Xiaomi 17T y Tecno Spark 30C (giroscopio y proximidad virtual) | Se definió arquitectura Feature-First con filtro EMA, fusión temporal bidireccional y estado `GuardianScope` | Validado con `flutter analyze` y `flutter test` |
 
 ## Limitaciones y Mejoras Futuras
 
-- Las mediciones obtenidas mediante AR son estimaciones asistidas y requieren verificación física previa a corte e impresión definitiva.
-- Mejoras futuras: detección automática de superficies con IA, exportación directa de cotizaciones en PDF y soporte multiplataforma para iOS (ARKit).
+- Para evitar que Android suspenda los streams de sensores con la pantalla bloqueada en MIUI/HyperOS y HiOS, el modo bolsillo emplea `wakelock_plus` junto a una vista oscura anti-toques.
+- Mejoras futuras: servicio en primer plano nativo para operación con pantalla apagada, notificación remota a contacto de confianza y exportación de reportes.
 
 ## Entregables Finales
 

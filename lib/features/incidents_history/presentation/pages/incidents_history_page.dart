@@ -2,17 +2,17 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/guardian_app_bar.dart';
 import '../../../../core/widgets/status_badge.dart';
-import '../../../../core/widgets/vinylpro_app_bar.dart';
 
-class QuoterPage extends StatelessWidget {
-  const QuoterPage({super.key});
+class IncidentsHistoryPage extends StatelessWidget {
+  const IncidentsHistoryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const VinylProAppBar(
-        title: 'Cotizador',
+      appBar: const GuardianAppBar(
+        title: 'Historial',
         trailing: StatusBadge(
           label: 'Base',
           type: StatusBadgeType.info,
@@ -24,17 +24,17 @@ class QuoterPage extends StatelessWidget {
           child: Card(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.xl),
-              child: Column(
+              child: const Column(
                 mainAxisSize: MainAxisSize.min,
-                children: const [
+                children: [
                   Icon(
-                    Icons.calculate_outlined,
+                    Icons.history_rounded,
                     size: 48,
                     color: AppColors.primary,
                   ),
                   SizedBox(height: AppSpacing.md),
                   Text(
-                    'Cotizador Técnico de Viniles',
+                    'Historial de Incidentes',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.navy,
@@ -44,7 +44,7 @@ class QuoterPage extends StatelessWidget {
                   ),
                   SizedBox(height: AppSpacing.sm),
                   Text(
-                    'Resumen de dimensiones, selección de materiales, ancho de rollo, desperdicio y cálculo de costo total estimado.',
+                    'Registro de alertas disparadas, falsas alarmas desactivadas con PIN, fuerza del tirón detectado y respaldo en Supabase.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.textSecondary,

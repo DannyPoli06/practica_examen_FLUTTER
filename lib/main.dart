@@ -2,21 +2,21 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app/app_shell.dart';
 import 'core/theme/app_theme.dart';
-import 'shared/state/vinylpro_scope.dart';
+import 'shared/state/guardian_scope.dart';
 
 void main() {
-  runApp(const VinylProApp());
+  runApp(const GuardianPocketApp());
 }
 
-class VinylProApp extends StatefulWidget {
-  const VinylProApp({super.key});
+class GuardianPocketApp extends StatefulWidget {
+  const GuardianPocketApp({super.key});
 
   @override
-  State<VinylProApp> createState() => _VinylProAppState();
+  State<GuardianPocketApp> createState() => _GuardianPocketAppState();
 }
 
-class _VinylProAppState extends State<VinylProApp> {
-  final VinylProState _state = VinylProState();
+class _GuardianPocketAppState extends State<GuardianPocketApp> {
+  final GuardianState _state = GuardianState();
 
   @override
   void dispose() {
@@ -26,10 +26,10 @@ class _VinylProAppState extends State<VinylProApp> {
 
   @override
   Widget build(BuildContext context) {
-    return VinylProScope(
+    return GuardianScope(
       notifier: _state,
       child: MaterialApp(
-        title: 'VINYLPRO',
+        title: 'GuardianPocket',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         home: const AppShell(),

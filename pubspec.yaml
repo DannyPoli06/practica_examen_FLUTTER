@@ -1,5 +1,5 @@
 name: medicion_visualizacion_viniles_ar
-description: "A new Flutter project."
+description: "GuardianPocket: alerta anti-carterista con fusion de sensores."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -9,7 +9,13 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  audioplayers: ^6.1.0
+  http: ^1.7.0
   material_ui: ^1.1.0
+  proximity_sensor: ^1.0.4
+  sensors_plus: ^6.1.0
+  torch_light: ^1.1.0
+  wakelock_plus: ^1.2.8
 
 dev_dependencies:
   flutter_test:

@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
-class VinylProAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const VinylProAppBar({
+class GuardianAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const GuardianAppBar({
     super.key,
     required this.title,
     this.trailing,

@@ -2,17 +2,17 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/guardian_app_bar.dart';
 import '../../../../core/widgets/status_badge.dart';
-import '../../../../core/widgets/vinylpro_app_bar.dart';
 
-class ProjectsHistoryPage extends StatelessWidget {
-  const ProjectsHistoryPage({super.key});
+class SettingsCalibrationPage extends StatelessWidget {
+  const SettingsCalibrationPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const VinylProAppBar(
-        title: 'Historial',
+      appBar: const GuardianAppBar(
+        title: 'Configuración',
         trailing: StatusBadge(
           label: 'Base',
           type: StatusBadgeType.info,
@@ -24,17 +24,17 @@ class ProjectsHistoryPage extends StatelessWidget {
           child: Card(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.xl),
-              child: Column(
+              child: const Column(
                 mainAxisSize: MainAxisSize.min,
-                children: const [
+                children: [
                   Icon(
-                    Icons.history_rounded,
+                    Icons.tune_rounded,
                     size: 48,
                     color: AppColors.primary,
                   ),
                   SizedBox(height: AppSpacing.md),
                   Text(
-                    'Historial de Proyectos',
+                    'Configuración y Calibración',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.navy,
@@ -44,7 +44,7 @@ class ProjectsHistoryPage extends StatelessWidget {
                   ),
                   SizedBox(height: AppSpacing.sm),
                   Text(
-                    'Consulta, búsqueda, filtros y detalle de proyectos guardados con evidencia fotográfica en Supabase.',
+                    'Perfiles de sensibilidad, cambio de PIN, control de sirena y flash LED, y diagnóstico de sensores.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.textSecondary,

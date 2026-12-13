@@ -2,20 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/guardian_app_bar.dart';
 import '../../../../core/widgets/status_badge.dart';
-import '../../../../core/widgets/vinylpro_app_bar.dart';
+import '../../../../shared/state/guardian_scope.dart';
 
-class ArMeasurementPage extends StatelessWidget {
-  const ArMeasurementPage({super.key});
+class PocketGuardPage extends StatelessWidget {
+  const PocketGuardPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final state = GuardianScope.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.navy,
-      appBar: const VinylProAppBar(
-        title: 'Medición AR',
+      appBar: GuardianAppBar(
+        title: 'Guardia Activa',
         trailing: StatusBadge(
-          label: 'Módulo AR',
+          label: state.guardStatus.label,
           type: StatusBadgeType.info,
         ),
       ),
@@ -34,13 +37,13 @@ class ArMeasurementPage extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  Icons.view_in_ar_rounded,
+                  Icons.shield_outlined,
                   size: 48,
                   color: AppColors.primary,
                 ),
                 SizedBox(height: AppSpacing.md),
                 Text(
-                  'Vista de Medición y Proyección AR',
+                  'Monitor de Guardia Anti-Carterista',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppColors.surface,
@@ -50,7 +53,7 @@ class ArMeasurementPage extends StatelessWidget {
                 ),
                 SizedBox(height: AppSpacing.sm),
                 Text(
-                  'Cámara en pantalla completa, detección de superficies ARCore, marcado de esquinas, proyección de viniles y captura de evidencia.',
+                  'Activación de Modo Bolsillo, lectura en vivo del sensor de proximidad y acelerómetro, cuenta regresiva PIN, sirena y flash LED.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Color(0xFF94A3B8),
