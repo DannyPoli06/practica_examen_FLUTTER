@@ -62,15 +62,6 @@ flutter run
 2. **Acelerómetro con filtro pasa-altos EMA en lugar de acelerómetro lineal virtual:** Garantiza funcionamiento consistente incluso en dispositivos gama de entrada sin giroscopio físico.
 3. **Fallback automático de sensor de proximidad y arquitectura Feature-First:** Permite degradar a modo solo acelerómetro si el sensor de proximidad no responde y facilita el desarrollo paralelo en ramas separadas (`feature/guard-sensors` y `feature/history-settings`).
 
-## Pruebas y Validación
-
-| # | Tipo | Escenario | Entrada | Resultado Esperado | Resultado Observado |
-|---|---|---|---|---|---|
-| 1 | Normal | Navegación entre pantallas base | Tocar tabs Guardia, Historial y Ajustes | Renderiza cada pantalla manteniendo estado | Aprobado (`flutter test`) |
-| 2 | Normal | Pendiente (Bolsillo real + alarma) | | | |
-| 3 | Normal | Pendiente (Desactivación con PIN y calibración) | | | |
-| 4 | Error | Pendiente (Armado fuera del bolsillo) | | | |
-| 5 | Error | Pendiente (Fallo de permiso flash / fallback proximidad) | | | |
 
 ## Uso Responsable de Inteligencia Artificial
 
