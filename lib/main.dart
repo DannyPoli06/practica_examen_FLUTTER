@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app/app_shell.dart';
 import 'core/theme/app_theme.dart';
+import 'shared/data/guardian_repository.dart';
 import 'shared/state/guardian_scope.dart';
 
 void main() {
@@ -9,14 +10,30 @@ void main() {
 }
 
 class GuardianPocketApp extends StatefulWidget {
-  const GuardianPocketApp({super.key});
+  const GuardianPocketApp({
+    super.key,
+    this.repository,
+    this.autoLoad = true,
+  });
+
+  final GuardianRepository? repository;
+  final bool autoLoad;
 
   @override
   State<GuardianPocketApp> createState() => _GuardianPocketAppState();
 }
 
 class _GuardianPocketAppState extends State<GuardianPocketApp> {
-  final GuardianState _state = GuardianState();
+  late final GuardianState _state;
+
+  @override
+  void initState() {
+    super.initState();
+    _state = GuardianState(
+      repository: widget.repository,
+      autoLoad: widget.autoLoad,
+    );
+  }
 
   @override
   void dispose() {
