@@ -76,5 +76,9 @@ flutter run
 
 ## Entregables Finales
 
-- **APK instalable:**
+- **APK instalable:** en release
 - **Video demostrativo (3–5 min):**
+
+https://github.com/user-attachments/assets/4ff771a5-bc25-4751-bc60-ff957d18a418
+
+
