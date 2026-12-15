@@ -23,9 +23,16 @@ class PocketGuardPage extends StatefulWidget {
   State<PocketGuardPage> createState() => _PocketGuardPageState();
 }
 
-class _PocketGuardPageState extends State<PocketGuardPage> {
+class _PocketGuardPageState extends State<PocketGuardPage>
+    with WidgetsBindingObserver {
   PocketGuardController? _controller;
   bool _ownsController = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
 
   @override
   void didChangeDependencies() {
@@ -45,7 +52,15 @@ class _PocketGuardPageState extends State<PocketGuardPage> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _controller?.syncWithBackgroundService();
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     if (_ownsController) {
       _controller?.dispose();
     }
@@ -268,6 +283,22 @@ class _PocketGuardPageState extends State<PocketGuardPage> {
                         message: diagnosticError,
                       ),
                     ],
+                    if (controller.isBackgroundModeSupported &&
+                        !controller.backgroundReadiness.isFullyReady &&
+                        status == GuardStatus.disarmed) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      _BackgroundReadinessCard(
+                        notificationsGranted:
+                            controller.backgroundReadiness.notificationsGranted,
+                        ignoringBatteryOptimizations: controller
+                            .backgroundReadiness
+                            .ignoringBatteryOptimizations,
+                        onRequestNotifications:
+                            controller.requestNotificationPermission,
+                        onRequestBatteryExemption:
+                            controller.requestIgnoreBatteryOptimizations,
+                      ),
+                    ],
                     const SizedBox(height: AppSpacing.md),
                     SensorTelemetryCard(
                       reading: controller.latestReading,
@@ -409,6 +440,99 @@ class _InlineNoticeBanner extends StatelessWidget {
               color: const Color(0xFFCBD5E1),
               icon: const Icon(Icons.close_rounded),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BackgroundReadinessCard extends StatelessWidget {
+  const _BackgroundReadinessCard({
+    required this.notificationsGranted,
+    required this.ignoringBatteryOptimizations,
+    required this.onRequestNotifications,
+    required this.onRequestBatteryExemption,
+  });
+
+  final bool notificationsGranted;
+  final bool ignoringBatteryOptimizations;
+  final VoidCallback onRequestNotifications;
+  final VoidCallback onRequestBatteryExemption;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1E293B),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.5)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Icon(
+                Icons.phonelink_lock_rounded,
+                color: AppColors.primarySoft,
+                size: 18,
+              ),
+              SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  'Protección con pantalla apagada',
+                  style: TextStyle(
+                    color: AppColors.surface,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Habilita notificaciones y desactiva ahorro de batería para que la guardia no se detenga al bloquear el teléfono.',
+            style: TextStyle(
+              color: Color(0xFFCBD5E1),
+              fontSize: 12,
+              height: 1.35,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            children: [
+              if (!notificationsGranted)
+                OutlinedButton(
+                  onPressed: onRequestNotifications,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.surface,
+                    side: const BorderSide(color: AppColors.primary),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                  ),
+                  child: const Text('Permitir notificaciones'),
+                ),
+              if (!ignoringBatteryOptimizations)
+                OutlinedButton(
+                  onPressed: onRequestBatteryExemption,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.surface,
+                    side: const BorderSide(color: AppColors.primary),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                  ),
+                  child: const Text('Optimizar segundo plano'),
+                ),
+            ],
+          ),
         ],
       ),
     );
