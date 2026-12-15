@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -171,7 +172,7 @@ class DeviceSensorFusionService implements SensorFusionService {
 
   @override
   Future<String> getDeviceLabel() async {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+    if (kIsWeb || !Platform.isAndroid) {
       return 'Dispositivo Android';
     }
     try {
@@ -239,7 +240,7 @@ class DeviceSensorFusionService implements SensorFusionService {
       return;
     }
 
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+    if (kIsWeb || !Platform.isAndroid) {
       _activateProximityFallback(
         'Sensor de proximidad no disponible en esta plataforma; modo solo acelerómetro activo.',
       );

@@ -10,6 +10,8 @@ import 'package:medicion_visualizacion_viniles_ar/shared/models/guard_status.dar
 import 'package:medicion_visualizacion_viniles_ar/shared/models/security_incident.dart';
 import 'package:medicion_visualizacion_viniles_ar/shared/state/guardian_scope.dart';
 
+import '../../guardian_state_test.dart';
+
 class _IdleSensorService implements SensorFusionService {
   final StreamController<SensorReading> _controller =
       StreamController<SensorReading>.broadcast();
@@ -159,7 +161,10 @@ class _FakeBackgroundGuardService implements BackgroundGuardService {
 void main() {
   group('BackgroundGuardService integration', () {
     test('delega armado y sincroniza alarma disparada con pantalla apagada', () async {
-      final state = GuardianState();
+      final state = GuardianState(
+        repository: FakeGuardianRepository(),
+        autoLoad: false,
+      );
       final background = _FakeBackgroundGuardService();
       final controller = PocketGuardController(
         guardianState: state,
@@ -202,7 +207,7 @@ void main() {
           ],
         ),
       );
-      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
 
       expect(controller.status, GuardStatus.triggered);
       expect(controller.showPinOverlay, isTrue);
@@ -224,7 +229,10 @@ void main() {
     });
 
     test('propaga cambios de ajustes al servicio activo y cancela falsa alarma con PIN', () async {
-      final state = GuardianState();
+      final state = GuardianState(
+        repository: FakeGuardianRepository(),
+        autoLoad: false,
+      );
       final background = _FakeBackgroundGuardService();
       final controller = PocketGuardController(
         guardianState: state,

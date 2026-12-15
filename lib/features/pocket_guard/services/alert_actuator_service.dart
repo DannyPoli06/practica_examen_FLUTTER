@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
@@ -60,13 +61,16 @@ class DeviceAlertActuatorService implements AlertActuatorService {
 
   @override
   Future<void> initialize() async {
+    if (kIsWeb || !Platform.isAndroid) {
+      return;
+    }
     await _configureAlarmAudioContext();
     await checkFlashlightAvailability();
   }
 
   @override
   Future<bool> checkFlashlightAvailability() async {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+    if (kIsWeb || !Platform.isAndroid) {
       _flashlightAvailable = false;
       return false;
     }
@@ -192,7 +196,7 @@ class DeviceAlertActuatorService implements AlertActuatorService {
   @override
   Future<void> triggerVibrationPulse({int durationMs = 350}) async {
     try {
-      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      if (!kIsWeb && Platform.isAndroid) {
         await _deviceChannel.invokeMethod<void>('vibrate', {
           'durationMs': durationMs,
         });

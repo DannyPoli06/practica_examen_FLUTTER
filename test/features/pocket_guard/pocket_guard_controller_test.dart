@@ -7,6 +7,8 @@ import 'package:medicion_visualizacion_viniles_ar/features/pocket_guard/services
 import 'package:medicion_visualizacion_viniles_ar/shared/models/guard_status.dart';
 import 'package:medicion_visualizacion_viniles_ar/shared/state/guardian_scope.dart';
 
+import '../../guardian_state_test.dart';
+
 class _FakeSensorFusionService implements SensorFusionService {
   final StreamController<SensorReading> controller =
       StreamController<SensorReading>.broadcast();
@@ -123,7 +125,10 @@ class _FakeAlertActuatorService implements AlertActuatorService {
 void main() {
   group('PocketGuardController', () {
     test('aborta armado si esta descubierto fuera de fallback', () async {
-      final state = GuardianState();
+      final state = GuardianState(
+        repository: FakeGuardianRepository(),
+        autoLoad: false,
+      );
       final sensors = _FakeSensorFusionService();
       final actuators = _FakeAlertActuatorService();
       final controller = PocketGuardController(
@@ -161,7 +166,10 @@ void main() {
     });
 
     test('fusion bidireccional dispara preAlarm y PIN cancela como falsa alarma', () async {
-      final state = GuardianState();
+      final state = GuardianState(
+        repository: FakeGuardianRepository(),
+        autoLoad: false,
+      );
       final sensors = _FakeSensorFusionService();
       final actuators = _FakeAlertActuatorService();
       final controller = PocketGuardController(
@@ -229,7 +237,10 @@ void main() {
     });
 
     test('fusion orden inverso y vencimiento de gracia disparan alarma aunque falle flash', () async {
-      final state = GuardianState();
+      final state = GuardianState(
+        repository: FakeGuardianRepository(),
+        autoLoad: false,
+      );
       await state.updateSettings(state.settings.copyWith(graceSeconds: 1));
       final sensors = _FakeSensorFusionService();
       final actuators = _FakeAlertActuatorService()..failFlash = true;
@@ -297,7 +308,10 @@ void main() {
     });
 
     test('modo fallback dispara por acelerometro y registra callbacks de diagnostico', () async {
-      final state = GuardianState();
+      final state = GuardianState(
+        repository: FakeGuardianRepository(),
+        autoLoad: false,
+      );
       final sensors = _FakeSensorFusionService();
       final actuators = _FakeAlertActuatorService();
       final controller = PocketGuardController(

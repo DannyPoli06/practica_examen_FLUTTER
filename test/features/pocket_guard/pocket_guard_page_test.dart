@@ -10,6 +10,8 @@ import 'package:medicion_visualizacion_viniles_ar/features/pocket_guard/services
 import 'package:medicion_visualizacion_viniles_ar/shared/models/guard_status.dart';
 import 'package:medicion_visualizacion_viniles_ar/shared/state/guardian_scope.dart';
 
+import '../../guardian_state_test.dart';
+
 class _TestSensorService implements SensorFusionService {
   final StreamController<SensorReading> controller =
       StreamController<SensorReading>.broadcast();
@@ -105,7 +107,10 @@ void main() {
   testWidgets('dispara SOS manual y desactiva unicamente con PIN valido', (
     WidgetTester tester,
   ) async {
-    final state = GuardianState();
+    final state = GuardianState(
+      repository: FakeGuardianRepository(),
+      autoLoad: false,
+    );
     final actuators = _TestActuatorService();
     final controller = PocketGuardController(
       guardianState: state,
