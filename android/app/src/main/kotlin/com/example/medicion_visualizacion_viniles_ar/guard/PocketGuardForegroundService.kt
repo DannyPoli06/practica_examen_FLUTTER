@@ -485,7 +485,8 @@ class PocketGuardForegroundService : Service(), SensorEventListener {
     private fun startSiren() {
         stopSiren()
         try {
-            val afd = assets.openFd("flutter_assets/assets/audio/siren.wav")
+            // val afd = assets.openFd("flutter_assets/assets/audio/siren.wav")
+            val afd = assets.openFd("flutter_assets/assets/audio/alerta_sonido.mp3")
             val player = MediaPlayer().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()

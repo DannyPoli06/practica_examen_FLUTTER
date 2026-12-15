@@ -34,7 +34,9 @@ class DeviceAlertActuatorService implements AlertActuatorService {
        _deviceChannel =
            deviceChannel ?? const MethodChannel('guardian_pocket/device');
 
-  static const String _sirenAsset = 'audio/siren.wav';
+  //static const String _sirenAsset = 'audio/siren.wav'; sonido 1 de prueba
+  static const String _sirenAsset = 'audio/alerta_sonido.mp3'; //sonido de youtube
+
 
   final AudioPlayer _audioPlayer;
   final MethodChannel _deviceChannel;
@@ -86,9 +88,9 @@ class DeviceAlertActuatorService implements AlertActuatorService {
     }
     try {
       await _configureAlarmAudioContext();
-      await _audioPlayer.setReleaseMode(ReleaseMode.loop);
-      await _audioPlayer.setVolume(1.0);
-      await _audioPlayer.play(AssetSource(_sirenAsset));
+      await _audioPlayer.setReleaseMode(ReleaseMode.loop); //hace que sea un bucle
+      await _audioPlayer.setVolume(1.0); // volumen 
+      await _audioPlayer.play(AssetSource(_sirenAsset)); //aqui recien empieza a usar el audio
       _sirenPlaying = true;
       _audioReady = true;
     } catch (error) {
@@ -234,7 +236,7 @@ class DeviceAlertActuatorService implements AlertActuatorService {
     } catch (_) {}
   }
 
-  Future<void> _configureAlarmAudioContext() async {
+  Future<void> _configureAlarmAudioContext() async { // usa el sonido de la alarma en caso de que el ladron baje el volumen
     try {
       await _audioPlayer.setAudioContext(
         AudioContext(
